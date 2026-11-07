@@ -1,0 +1,156 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#72C6F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Encabezado -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="65dp">
+
+            <Button
+                android:id="@+id/btnVolver"
+                android:layout_width="150dp"
+                android:layout_height="55dp"
+                android:layout_alignParentStart="true"
+                android:text="⬅ Volver"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#174B91"
+                android:allCaps="false"/>
+
+            <TextView
+                android:layout_width="300dp"
+                android:layout_height="55dp"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:text="👤  Perfil"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="#174B91"/>
+
+        </RelativeLayout>
+
+        <!-- Contenido -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <!-- Avatar -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:background="#75D936"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/txtAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="🐱"
+                    android:textSize="100sp"
+                    android:background="#B8EF8C"/>
+
+            </LinearLayout>
+
+            <!-- Estadísticas -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:layout_marginStart="18dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:background="#E3EEFF"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/txtPuntuacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="🏆  Puntuación más alta: 24567"
+                    android:textColor="#17264B"
+                    android:textSize="19sp"
+                    android:textStyle="bold"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="#A8C8EE"/>
+
+                <TextView
+                    android:id="@+id/txtTiempo"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="🕒  Tiempo total jugado: 2h 34m"
+                    android:textColor="#17264B"
+                    android:textSize="19sp"
+                    android:textStyle="bold"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="#A8C8EE"/>
+
+                <TextView
+                    android:id="@+id/txtPersonajes"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="🐱  Personajes obtenidos: 3 / 8"
+                    android:textColor="#17264B"
+                    android:textSize="19sp"
+                    android:textStyle="bold"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="#A8C8EE"/>
+
+                <TextView
+                    android:id="@+id/txtMonedas"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="🪙  Monedas obtenidas: 27"
+                    android:textColor="#17264B"
+                    android:textSize="19sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Suelo decorativo -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="15dp"
+            android:background="#55A928"/>
+
+    </LinearLayout>
+
+</FrameLayout>
