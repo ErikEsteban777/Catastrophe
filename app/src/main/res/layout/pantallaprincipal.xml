@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -65,8 +64,6 @@
             android:textStyle="bold"
             android:fontFamily="sans-serif-black" />
 
-        <!-- PERSONAJE -->
-
         <!-- BOTON JUGAR -->
         <Button
             android:id="@+id/btnJugar"
@@ -129,7 +126,5 @@
             android:textSize="17sp" />
 
     </LinearLayout>
-
-    <!-- VERSION -->
 
 </FrameLayout>
