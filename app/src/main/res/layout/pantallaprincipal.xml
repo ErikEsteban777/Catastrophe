@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -65,9 +64,9 @@
             android:textStyle="bold"
             android:fontFamily="sans-serif-black" />
 
-        <!-- PERSONAJE -->
-
         <!-- BOTON JUGAR -->
+
+        <!-- BOTONES SECUNDARIOS -->
         <Button
             android:id="@+id/btnJugar"
             android:layout_width="250dp"
@@ -80,7 +79,6 @@
             android:textSize="26sp"
             android:textStyle="bold" />
 
-        <!-- BOTONES SECUNDARIOS -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -129,7 +127,5 @@
             android:textSize="17sp" />
 
     </LinearLayout>
-
-    <!-- VERSION -->
 
 </FrameLayout>
