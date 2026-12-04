@@ -2,26 +2,50 @@ package com.example.catastrophe.modelo.juego
 
 import android.content.Context
 import androidx.core.content.edit
+import com.example.catastrophe.modelo.database.Basedatos
 
 /**
- * Cuenta los puntos de la partida según la distancia recorrida y
- * guarda el récord de forma persistente (SharedPreferences).
+ * Cuenta los puntos y el tiempo de la partida y, al terminar, guarda
+ * las estadísticas en la base de datos ([Basedatos]).
  */
 class GestorPuntuacion(context: Context) {
 
-    private val prefs = context.applicationContext
-        .getSharedPreferences(PREFS_NOMBRE, Context.MODE_PRIVATE)
+    private val bd = Basedatos(context)
 
     var puntos = 0
         private set
-    var record = prefs.getInt(CLAVE_RECORD, 0)
+    var record: Int
+        private set
+
+    /** Monedas ganadas en la última partida terminada. */
+    var monedasGanadas = 0
         private set
 
     private var distancia = 0f
+    private var tiempoPartida = 0f
+
+    init {
+        // Migra el récord que antes se guardaba en SharedPreferences.
+        val prefs = context.applicationContext
+            .getSharedPreferences(PREFS_ANTIGUAS, Context.MODE_PRIVATE)
+        val recordAntiguo = prefs.getInt(CLAVE_RECORD_ANTIGUO, 0)
+        if (recordAntiguo > 0) {
+            bd.actualizarRecord(recordAntiguo)
+            prefs.edit { remove(CLAVE_RECORD_ANTIGUO) }
+        }
+        record = bd.obtenerEstadisticas().recordMaximo
+    }
 
     fun reiniciar() {
         puntos = 0
         distancia = 0f
+        tiempoPartida = 0f
+        monedasGanadas = 0
+    }
+
+    /** Suma tiempo jugado en la partida actual. */
+    fun sumarTiempo(dt: Float) {
+        tiempoPartida += dt
     }
 
     /** Suma distancia recorrida. Devuelve true si la puntuación visible cambió. */
@@ -33,16 +57,18 @@ class GestorPuntuacion(context: Context) {
         return true
     }
 
-    /** Guarda el récord si se superó. Devuelve true si hay nuevo récord. */
+    /** Guarda la partida en la base de datos. Devuelve true si hay nuevo récord. */
     fun registrarFinDePartida(): Boolean {
+        monedasGanadas = puntos / PUNTOS_POR_MONEDA
+        bd.registrarPartida(puntos, tiempoPartida.toLong(), monedasGanadas)
         if (puntos <= record) return false
         record = puntos
-        prefs.edit { putInt(CLAVE_RECORD, record) }
         return true
     }
 
     private companion object {
-        const val PREFS_NOMBRE = "catastrophe_juego"
-        const val CLAVE_RECORD = "record"
+        const val PREFS_ANTIGUAS = "catastrophe_juego"
+        const val CLAVE_RECORD_ANTIGUO = "record"
+        const val PUNTOS_POR_MONEDA = 100
     }
 }
