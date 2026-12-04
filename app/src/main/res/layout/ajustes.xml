@@ -24,7 +24,8 @@
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#174B91"/>
+                android:backgroundTint="#174B91"
+                android:textAllCaps="false"/>
 
             <TextView
                 android:layout_width="300dp"
@@ -81,12 +82,12 @@
                 <TextView
                     android:id="@+id/txtMusica"
                     android:layout_width="65dp"
-                    android:layout_height="wrap_content"
                     android:gravity="center"
+                    android:layout_height="wrap_content"
                     android:text="100%"
-                    android:textColor="#17264B"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:textColor="#17264B"/>
 
             </LinearLayout>
 

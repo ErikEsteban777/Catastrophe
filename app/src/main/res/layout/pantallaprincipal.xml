@@ -65,6 +65,8 @@
             android:fontFamily="sans-serif-black" />
 
         <!-- BOTON JUGAR -->
+
+        <!-- BOTONES SECUNDARIOS -->
         <Button
             android:id="@+id/btnJugar"
             android:layout_width="250dp"
@@ -77,7 +79,6 @@
             android:textSize="26sp"
             android:textStyle="bold" />
 
-        <!-- BOTONES SECUNDARIOS -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
