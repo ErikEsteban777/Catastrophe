@@ -2,6 +2,8 @@ package com.example.catastrophe.vista
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -11,6 +13,7 @@ import android.util.AttributeSet
 import android.view.Choreographer
 import android.view.MotionEvent
 import android.view.View
+import com.example.catastrophe.R
 import com.example.catastrophe.modelo.juego.LogicaJuego
 import kotlin.math.abs
 import kotlin.math.min
@@ -38,7 +41,18 @@ class JuegoView @JvmOverloads constructor(
     private val pinturaFranja = Paint().apply { color = Color.parseColor("#3F8A1C") }
     private val pinturaEmoji = Paint(Paint.ANTI_ALIAS_FLAG)
 
+    // Sprites de pixel art: se cargan una sola vez (no en cada frame).
+    // inScaled = false evita que Android los reescale según la densidad de pantalla.
+    private val opcionesSprite = BitmapFactory.Options().apply { inScaled = false }
+    private val spriteGato: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.cat, opcionesSprite)
+    private val spriteCebolla: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.cebollaconpelos, opcionesSprite)
+    private val spriteLol: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.lol, opcionesSprite)
+
+    // Sin filtrado: al agrandar el pixel art los píxeles se mantienen nítidos (no borrosos).
+    private val pinturaSprite = Paint().apply { isFilterBitmap = false }
+
     private val rectTemporal = RectF()
+    private val rectSprite = RectF()
     private val limitesTexto = Rect()
     private val medidasEmoji = HashMap<String, Rect>()
 
@@ -179,11 +193,15 @@ class JuegoView @JvmOverloads constructor(
         for (o in juego.gestorObstaculos.obstaculos) {
             if (o.x > juego.ancho) continue
             for (c in 0 until o.columnas) {
-                for (f in 0 until o.filas) {
-                    val left = o.x + c * o.unidad
-                    val top = o.y + f * o.unidad
-                    rectTemporal.set(left, top, left + o.unidad, top + o.unidad)
-                    dibujarEmoji(canvas, o.tipo.emoji, rectTemporal)
+                val left = o.x + c * o.unidad
+                if (o.filas > 1) {
+                    // Obstáculo alto: un solo "lol" que ocupa toda la altura de la columna.
+                    rectTemporal.set(left, o.y, left + o.unidad, o.y + o.alto)
+                    dibujarSprite(canvas, spriteLol, rectTemporal)
+                } else {
+                    // Obstáculo bajo: una "cebolla con pelos" por cada bloque.
+                    rectTemporal.set(left, o.y, left + o.unidad, o.y + o.unidad)
+                    dibujarSprite(canvas, spriteCebolla, rectTemporal)
                 }
             }
         }
@@ -195,7 +213,18 @@ class JuegoView @JvmOverloads constructor(
         // Pequeño rebote al correr por el suelo.
         val rebote = if (p.enSuelo && !gameOver) abs(sin(p.tiempoCarrera * 14f)) * p.tamano * 0.06f else 0f
         rectTemporal.set(p.x, p.y - rebote, p.x + p.tamano, p.y + p.tamano - rebote)
-        dibujarEmoji(canvas, if (gameOver) "😿" else "🐱", rectTemporal)
+        dibujarSprite(canvas, spriteGato, rectTemporal)
+    }
+
+    /**
+     * Dibuja [sprite] con la misma altura que [destino], conservando su proporción,
+     * centrado horizontalmente. Así el dibujo coincide con la caja de colisión.
+     */
+    private fun dibujarSprite(canvas: Canvas, sprite: Bitmap, destino: RectF) {
+        val ancho = destino.height() * sprite.width / sprite.height
+        val left = destino.centerX() - ancho / 2f
+        rectSprite.set(left, destino.top, left + ancho, destino.bottom)
+        canvas.drawBitmap(sprite, null, rectSprite, pinturaSprite)
     }
 
     /** Dibuja un emoji ajustado y centrado dentro de [destino]. */

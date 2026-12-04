@@ -38,6 +38,13 @@
         android:textColor="#FFFFFF"
         android:textSize="32sp" />
 
+    <!-- ENEMIGOS CAMINANDO (animación de fondo, detrás de los botones y sobre el suelo) -->
+    <com.example.catastrophe.vista.EnemigosMenuView
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="38dp" />
+
     <!-- MENU PRINCIPAL -->
     <LinearLayout
         android:layout_width="match_parent"

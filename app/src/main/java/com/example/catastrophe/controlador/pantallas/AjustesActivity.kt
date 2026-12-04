@@ -13,7 +13,7 @@ class AjustesActivity : AppCompatActivity() {
         // Botón para volver a la pantalla principal
         val btnVolver = findViewById<Button>(R.id.btnVolver)
         btnVolver.setOnClickListener {
-            finish() // Cierra esta actividad y regresa a Inicio
+            finish() // Cierra esta actividad y regresa a la pantalla anterior (Inicio o el juego en pausa)
         }
     }
 }
