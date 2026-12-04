@@ -80,6 +80,7 @@ class LogicaJuego(val puntuacion: GestorPuntuacion) {
         val dx = velocidad * dt
         distanciaRecorrida += dx
 
+        puntuacion.sumarTiempo(dt)
         personaje.actualizar(dt)
         if (saltoPendiente > 0f) {
             saltoPendiente -= dt

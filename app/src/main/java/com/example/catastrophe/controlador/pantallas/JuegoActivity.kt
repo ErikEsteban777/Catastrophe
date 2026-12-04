@@ -119,7 +119,9 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
         txtIndicacion.removeCallbacks(ocultarIndicacion)
         txtIndicacion.visibility = View.GONE
         txtRecord.text = getString(R.string.juego_record, record)
-        txtPuntuacionFinal.text = getString(R.string.juego_puntuacion_final, puntos, record)
+        txtPuntuacionFinal.text = getString(
+            R.string.juego_puntuacion_final, puntos, record, juegoView.logica?.puntuacion?.monedasGanadas ?: 0
+        )
         txtNuevoRecord.visibility = if (nuevoRecord) View.VISIBLE else View.GONE
         btnPausa.visibility = View.GONE
         panelGameOver.visibility = View.VISIBLE

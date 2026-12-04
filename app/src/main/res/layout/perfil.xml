@@ -86,7 +86,23 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
-                    android:text="🏆  Puntuación más alta: 24567"
+                    android:text="🏆  Puntuación más alta: 0"
+                    android:textColor="#17264B"
+                    android:textSize="19sp"
+                    android:textStyle="bold"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="#A8C8EE"/>
+
+                <TextView
+                    android:id="@+id/txtPartidas"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="🎮  Partidas jugadas: 0"
                     android:textColor="#17264B"
                     android:textSize="19sp"
                     android:textStyle="bold"/>
@@ -102,7 +118,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
-                    android:text="🕒  Tiempo total jugado: 2h 34m"
+                    android:text="🕒  Tiempo total jugado: 0s"
                     android:textColor="#17264B"
                     android:textSize="19sp"
                     android:textStyle="bold"/>
@@ -118,7 +134,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
-                    android:text="🐱  Personajes obtenidos: 3 / 8"
+                    android:text="🐱  Personajes obtenidos: 1 / 4"
                     android:textColor="#17264B"
                     android:textSize="19sp"
                     android:textStyle="bold"/>
@@ -134,7 +150,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
-                    android:text="🪙  Monedas obtenidas: 27"
+                    android:text="🪙  Monedas obtenidas: 0"
                     android:textColor="#17264B"
                     android:textSize="19sp"
                     android:textStyle="bold"/>
