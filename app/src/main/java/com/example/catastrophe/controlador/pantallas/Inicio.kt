@@ -19,6 +19,13 @@ class Inicio : AppCompatActivity() {
             startActivity(intent)
         }
 
+        // Botón JUGAR: abre la pantalla de juego y comienza la partida
+        val btnJugar = findViewById<Button>(R.id.btnJugar)
+        btnJugar.setOnClickListener {
+            val intent = Intent(this, JuegoActivity::class.java)
+            startActivity(intent)
+        }
+
         // Botón de Personajes
         val btnPersonaje = findViewById<Button>(R.id.btnPersonaje)
         btnPersonaje.setOnClickListener {

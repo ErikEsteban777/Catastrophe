@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -26,7 +25,7 @@
                 android:textStyle="bold"
                 android:textColor="#FFFFFF"
                 android:backgroundTint="#174B91"
-                android:allCaps="false"/>
+                android:textAllCaps="false"/>
 
             <TextView
                 android:layout_width="300dp"
