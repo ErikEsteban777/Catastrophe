@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.MediaPlayer
 import androidx.annotation.RawRes
 import com.example.catastrophe.R
+import com.example.catastrophe.modelo.ajustes.AjustesSonido
 
 /**
  * Música de fondo de toda la app. Es un "object" (una sola instancia) para que
@@ -25,11 +26,17 @@ object MusicaFondo {
             // applicationContext: el reproductor vive más que cualquier pantalla.
             reproductor = MediaPlayer.create(context.applicationContext, cancion)?.apply {
                 isLooping = true
-                setVolume(VOLUMEN, VOLUMEN)
             }
+            // El volumen sale de lo que el jugador guardó en Ajustes.
+            aplicarVolumen(AjustesSonido(context).volumenMusica())
             cancionActual = cancion
         }
         reproductor?.let { if (!it.isPlaying) it.start() }
+    }
+
+    /** Cambia el volumen al momento (0.0 = silencio, 1.0 = máximo). Se usa desde Ajustes. */
+    fun aplicarVolumen(volumen: Float) {
+        reproductor?.setVolume(volumen, volumen)
     }
 
     /** Pausa la canción (se queda en el mismo punto para continuar después). */
@@ -43,6 +50,4 @@ object MusicaFondo {
         reproductor = null
         cancionActual = 0
     }
-
-    private const val VOLUMEN = 0.6f
 }

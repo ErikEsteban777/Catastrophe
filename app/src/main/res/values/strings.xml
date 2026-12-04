@@ -24,6 +24,9 @@
     <string name="pausa_regresar_menu">🏠 Regresar al menú</string>
     <string name="pausa_ajustes">⚙ Ajustes</string>
 
+    <!-- Ajustes -->
+    <string name="ajustes_porcentaje">%d%%</string>
+
     <!-- Perfil -->
     <string name="perfil_record">🏆  Puntuación más alta: %d</string>
     <string name="perfil_partidas">🎮  Partidas jugadas: %1$d   (última: %2$d)</string>
