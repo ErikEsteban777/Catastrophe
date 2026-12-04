@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">Catastrophe</string>
+
+    <!-- Pantalla de juego -->
+    <string name="juego_puntos_inicial">00000</string>
+    <string name="juego_record_inicial">HI 00000</string>
+    <string name="juego_puntos">%05d</string>
+    <string name="juego_record">HI %05d</string>
+    <string name="juego_indicacion">👆 Toca la pantalla para saltar</string>
+    <string name="juego_game_over">GAME OVER</string>
+    <string name="juego_puntuacion_final">Puntos: %1$d   ·   Récord: %2$d</string>
+    <string name="juego_nuevo_record">⭐ ¡Nuevo récord! ⭐</string>
+    <string name="juego_volver_a_jugar">↻ Volver a jugar</string>
+    <string name="juego_menu">🏠 Menú</string>
 </resources>
