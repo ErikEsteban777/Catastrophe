@@ -1,8 +1,10 @@
 package com.example.catastrophe.controlador.pantallas
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -28,6 +30,11 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
     private lateinit var panelGameOver: LinearLayout
     private lateinit var txtPuntuacionFinal: TextView
     private lateinit var txtNuevoRecord: TextView
+    private lateinit var btnPausa: TextView
+    private lateinit var panelPausa: FrameLayout
+
+    // true mientras el menú de pausa está abierto.
+    private var pausado = false
 
     private val ocultarIndicacion = Runnable { txtIndicacion.visibility = View.GONE }
 
@@ -43,6 +50,8 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
         panelGameOver = findViewById(R.id.panelGameOver)
         txtPuntuacionFinal = findViewById(R.id.txtPuntuacionFinal)
         txtNuevoRecord = findViewById(R.id.txtNuevoRecord)
+        btnPausa = findViewById(R.id.btnPausa)
+        panelPausa = findViewById(R.id.panelPausa)
 
         val logica = LogicaJuego(GestorPuntuacion(this))
         logica.listener = this
@@ -52,6 +61,7 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
         // Volver a jugar: oculta el Game Over y empieza una partida nueva.
         findViewById<Button>(R.id.btnVolverAJugar).setOnClickListener {
             panelGameOver.visibility = View.GONE
+            btnPausa.visibility = View.VISIBLE
             mostrarIndicacion()
             juegoView.reiniciarPartida()
         }
@@ -61,15 +71,34 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
             finish()
         }
 
+        // ---------- Menú de pausa ----------
+
+        btnPausa.setOnClickListener { pausarJuego() }
+
+        // Play: cierra el menú y la partida sigue exactamente donde se quedó.
+        findViewById<Button>(R.id.btnReanudar).setOnClickListener { reanudarJuego() }
+
+        // Regresar al menú: termina la partida (sin guardar puntos, igual que salir) y vuelve a Inicio.
+        findViewById<Button>(R.id.btnPausaMenu).setOnClickListener { finish() }
+
+        // Ajustes: abre la pantalla de Ajustes encima del juego. Al volver, el juego sigue en pausa.
+        findViewById<Button>(R.id.btnPausaAjustes).setOnClickListener {
+            startActivity(Intent(this, AjustesActivity::class.java))
+        }
+
         mostrarIndicacion()
     }
 
     override fun onResume() {
         super.onResume()
-        if (panelGameOver.visibility != View.VISIBLE) juegoView.reanudar()
+        // Solo se reanuda si no hay Game Over ni menú de pausa abierto.
+        if (!pausado && panelGameOver.visibility != View.VISIBLE) juegoView.reanudar()
     }
 
     override fun onPause() {
+        // Si la app pasa a segundo plano (o se abre Ajustes) a mitad de partida,
+        // se abre el menú de pausa para que el jugador decida cuándo seguir.
+        if (!isFinishing && panelGameOver.visibility != View.VISIBLE) pausarJuego()
         juegoView.pausar()
         super.onPause()
     }
@@ -92,10 +121,30 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
         txtRecord.text = getString(R.string.juego_record, record)
         txtPuntuacionFinal.text = getString(R.string.juego_puntuacion_final, puntos, record)
         txtNuevoRecord.visibility = if (nuevoRecord) View.VISIBLE else View.GONE
+        btnPausa.visibility = View.GONE
         panelGameOver.visibility = View.VISIBLE
     }
 
     // ---------- Utilidades ----------
+
+    /** Detiene el bucle de juego y muestra el menú de pausa. */
+    private fun pausarJuego() {
+        if (pausado) return
+        pausado = true
+        juegoView.pausar()
+        txtIndicacion.removeCallbacks(ocultarIndicacion)
+        txtIndicacion.visibility = View.GONE
+        btnPausa.visibility = View.GONE
+        panelPausa.visibility = View.VISIBLE
+    }
+
+    /** Oculta el menú de pausa y vuelve a arrancar el bucle de juego. */
+    private fun reanudarJuego() {
+        pausado = false
+        panelPausa.visibility = View.GONE
+        btnPausa.visibility = View.VISIBLE
+        juegoView.reanudar()
+    }
 
     private fun mostrarIndicacion() {
         txtIndicacion.visibility = View.VISIBLE
