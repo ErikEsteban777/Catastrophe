@@ -13,6 +13,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.example.catastrophe.R
+import com.example.catastrophe.modelo.database.Basedatos
+import com.example.catastrophe.modelo.juego.CatalogoPersonajes
 import com.example.catastrophe.modelo.juego.GestorPuntuacion
 import com.example.catastrophe.modelo.juego.LogicaJuego
 import com.example.catastrophe.vista.JuegoView
@@ -30,11 +32,16 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
     private lateinit var panelGameOver: LinearLayout
     private lateinit var txtPuntuacionFinal: TextView
     private lateinit var txtNuevoRecord: TextView
+    private lateinit var txtMonedasPartida: TextView
+    private lateinit var txtMonedasFinal: TextView
     private lateinit var btnPausa: TextView
     private lateinit var panelPausa: FrameLayout
 
     // true mientras el menú de pausa está abierto.
     private var pausado = false
+
+    // Última cantidad de monedas mostrada, para animar solo cuando sube.
+    private var monedasMostradas = 0
 
     private val ocultarIndicacion = Runnable { txtIndicacion.visibility = View.GONE }
 
@@ -50,12 +57,15 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
         panelGameOver = findViewById(R.id.panelGameOver)
         txtPuntuacionFinal = findViewById(R.id.txtPuntuacionFinal)
         txtNuevoRecord = findViewById(R.id.txtNuevoRecord)
+        txtMonedasPartida = findViewById(R.id.txtMonedasPartida)
+        txtMonedasFinal = findViewById(R.id.txtMonedasFinal)
         btnPausa = findViewById(R.id.btnPausa)
         panelPausa = findViewById(R.id.panelPausa)
 
         val logica = LogicaJuego(GestorPuntuacion(this))
         logica.listener = this
         juegoView.logica = logica
+        usarPersonajeSeleccionado()
         onPuntuacionCambiada(0, logica.puntuacion.record)
 
         // Volver a jugar: oculta el Game Over y empieza una partida nueva.
@@ -113,21 +123,46 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
     override fun onPuntuacionCambiada(puntos: Int, record: Int) {
         txtPuntos.text = getString(R.string.juego_puntos, puntos)
         txtRecord.text = getString(R.string.juego_record, maxOf(record, puntos))
+
+        // Pejecoins de la partida: se calculan a partir de los puntos (1 cada 100).
+        val monedas = juegoView.logica?.puntuacion?.monedasPartida ?: 0
+        if (monedas != monedasMostradas) {
+            txtMonedasPartida.text = getString(R.string.juego_monedas, monedas)
+            if (monedas > monedasMostradas) animarMoneda()
+            monedasMostradas = monedas
+        }
     }
 
     override fun onGameOver(puntos: Int, record: Int, nuevoRecord: Boolean) {
         txtIndicacion.removeCallbacks(ocultarIndicacion)
         txtIndicacion.visibility = View.GONE
         txtRecord.text = getString(R.string.juego_record, record)
-        txtPuntuacionFinal.text = getString(
-            R.string.juego_puntuacion_final, puntos, record, juegoView.logica?.puntuacion?.monedasGanadas ?: 0
-        )
+        txtPuntuacionFinal.text = getString(R.string.juego_puntuacion_final, puntos, record)
+        val monedasGanadas = juegoView.logica?.puntuacion?.monedasGanadas ?: 0
+        txtMonedasFinal.text = getString(R.string.juego_monedas_final, monedasGanadas)
         txtNuevoRecord.visibility = if (nuevoRecord) View.VISIBLE else View.GONE
         btnPausa.visibility = View.GONE
         panelGameOver.visibility = View.VISIBLE
     }
 
     // ---------- Utilidades ----------
+
+    /** Lee de la base de datos el personaje seleccionado y le pasa su sprite a la vista. */
+    private fun usarPersonajeSeleccionado() {
+        val bd = Basedatos(this)
+        val id = bd.obtenerEstadisticas().personaje
+        bd.close()
+        juegoView.usarSpritePersonaje(CatalogoPersonajes.buscar(id).sprite)
+    }
+
+    /** Pequeño "salto" del contador cuando se gana una moneda. */
+    private fun animarMoneda() {
+        val fila = findViewById<View>(R.id.filaMonedas)
+        fila.animate().cancel()
+        fila.scaleX = 1.35f
+        fila.scaleY = 1.35f
+        fila.animate().scaleX(1f).scaleY(1f).setDuration(250).start()
+    }
 
     /** Detiene el bucle de juego y muestra el menú de pausa. */
     private fun pausarJuego() {

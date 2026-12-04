@@ -16,12 +16,18 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- CONTADOR DE PUNTOS -->
+        <!-- CONTADOR DE PUNTOS Y, DEBAJO, LAS PEJECOINS DE LA PARTIDA -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|center_horizontal"
             android:layout_marginTop="10dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:background="#99174B91"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -50,6 +56,39 @@
                 android:textColor="#FFE066"
                 android:textSize="16sp"
                 android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Monedas de esta partida (1 por cada 100 puntos) -->
+        <LinearLayout
+            android:id="@+id/filaMonedas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="#99174B91"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="2dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@string/moneda_descripcion"
+                android:src="@drawable/moneda" />
+
+            <TextView
+                android:id="@+id/txtMonedasPartida"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="monospace"
+                android:text="@string/juego_monedas_inicial"
+                android:textColor="#FFE066"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
         </LinearLayout>
 
         <!-- BOTÓN DE PAUSA (esquina superior izquierda) -->
@@ -109,6 +148,30 @@
                 android:layout_marginTop="4dp"
                 android:textColor="#FFFFFF"
                 android:textSize="18sp" />
+
+            <!-- Pejecoins ganadas en la partida -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@string/moneda_descripcion"
+                    android:src="@drawable/moneda" />
+
+                <TextView
+                    android:id="@+id/txtMonedasFinal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:textColor="#FFE066"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/txtNuevoRecord"

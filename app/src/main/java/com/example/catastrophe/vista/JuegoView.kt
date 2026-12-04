@@ -13,6 +13,7 @@ import android.util.AttributeSet
 import android.view.Choreographer
 import android.view.MotionEvent
 import android.view.View
+import androidx.annotation.DrawableRes
 import com.example.catastrophe.R
 import com.example.catastrophe.modelo.juego.LogicaJuego
 import kotlin.math.abs
@@ -44,7 +45,8 @@ class JuegoView @JvmOverloads constructor(
     // Sprites de pixel art: se cargan una sola vez (no en cada frame).
     // inScaled = false evita que Android los reescale según la densidad de pantalla.
     private val opcionesSprite = BitmapFactory.Options().apply { inScaled = false }
-    private val spriteGato: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.cat, opcionesSprite)
+    // El gato es "var" porque cambia según el personaje que el jugador seleccionó.
+    private var spriteGato: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.cat, opcionesSprite)
     private val spriteCebolla: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.cebollaconpelos, opcionesSprite)
     private val spriteLol: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.lol, opcionesSprite)
 
@@ -55,6 +57,12 @@ class JuegoView @JvmOverloads constructor(
     private val rectSprite = RectF()
     private val limitesTexto = Rect()
     private val medidasEmoji = HashMap<String, Rect>()
+
+    /** Cambia el dibujo del jugador por el sprite del personaje seleccionado. */
+    fun usarSpritePersonaje(@DrawableRes sprite: Int) {
+        spriteGato = BitmapFactory.decodeResource(resources, sprite, opcionesSprite)
+        invalidate()
+    }
 
     // ---------- Ciclo de vida (llamado desde la Activity) ----------
 
