@@ -17,18 +17,21 @@ class AjustesSonido(context: Context) {
         get() = prefs.getInt(CLAVE_MUSICA, MUSICA_POR_DEFECTO)
         set(valor) = prefs.edit { putInt(CLAVE_MUSICA, valor.coerceIn(0, 100)) }
 
-    /** Todavía no hay efectos de sonido; el valor ya se guarda para cuando se agreguen. */
+    /** Volumen de los efectos de sonido del juego (salto, monedas, choque...). */
     var efectos: Int
         get() = prefs.getInt(CLAVE_EFECTOS, EFECTOS_POR_DEFECTO)
         set(valor) = prefs.edit { putInt(CLAVE_EFECTOS, valor.coerceIn(0, 100)) }
 
-    /** Volumen general: multiplica a la música (y a los efectos, cuando existan). */
+    /** Volumen general: multiplica a la música y a los efectos. */
     var volumen: Int
         get() = prefs.getInt(CLAVE_VOLUMEN, VOLUMEN_POR_DEFECTO)
         set(valor) = prefs.edit { putInt(CLAVE_VOLUMEN, valor.coerceIn(0, 100)) }
 
     /** Volumen real de la música (0.0 a 1.0) = Música x Volumen general. */
     fun volumenMusica(): Float = (musica / 100f) * (volumen / 100f)
+
+    /** Volumen real de los efectos (0.0 a 1.0) = Efectos x Volumen general. */
+    fun volumenEfectos(): Float = (efectos / 100f) * (volumen / 100f)
 
     private companion object {
         const val ARCHIVO = "catastrophe_ajustes"

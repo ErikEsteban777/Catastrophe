@@ -40,7 +40,6 @@ class JuegoView @JvmOverloads constructor(
     private val pinturaPasto = Paint().apply { color = Color.parseColor("#55A928") }
     private val pinturaTierra = Paint().apply { color = Color.parseColor("#8B5A2B") }
     private val pinturaFranja = Paint().apply { color = Color.parseColor("#3F8A1C") }
-    private val pinturaEmoji = Paint(Paint.ANTI_ALIAS_FLAG)
 
     // Sprites de pixel art: se cargan una sola vez (no en cada frame).
     // inScaled = false evita que Android los reescale según la densidad de pantalla.
@@ -49,17 +48,23 @@ class JuegoView @JvmOverloads constructor(
     private var spriteGato: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.cat, opcionesSprite)
     private val spriteCebolla: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.cebollaconpelos, opcionesSprite)
     private val spriteLol: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.lol, opcionesSprite)
+    // Decoración del cielo: nube en pixel art y sol con cara (foto).
+    private val spriteNube: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.fondo_nube, opcionesSprite)
+    private val spriteSol: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.fondo_sol, opcionesSprite)
 
     // Sin filtrado: al agrandar el pixel art los píxeles se mantienen nítidos (no borrosos).
     private val pinturaSprite = Paint().apply { isFilterBitmap = false }
+    // El jugador puede ser una foto (se suaviza) o pixel art (nítido).
+    private val pinturaJugador = Paint().apply { isFilterBitmap = false }
+    // Para fotos (el sol): suavizado, para que no se vea pixelado al escalar.
+    private val pinturaFoto = Paint().apply { isFilterBitmap = true }
 
     private val rectTemporal = RectF()
     private val rectSprite = RectF()
-    private val limitesTexto = Rect()
-    private val medidasEmoji = HashMap<String, Rect>()
 
     /** Cambia el dibujo del jugador por el sprite del personaje seleccionado. */
-    fun usarSpritePersonaje(@DrawableRes sprite: Int) {
+    fun usarSpritePersonaje(@DrawableRes sprite: Int, pixelArt: Boolean = true) {
+        pinturaJugador.isFilterBitmap = !pixelArt
         spriteGato = BitmapFactory.decodeResource(resources, sprite, opcionesSprite)
         invalidate()
     }
@@ -151,16 +156,18 @@ class JuegoView @JvmOverloads constructor(
         // Sol fijo y nubes con paralaje lento.
         val tamSol = h * 0.16f
         rectTemporal.set(w * 0.82f, h * 0.06f, w * 0.82f + tamSol, h * 0.06f + tamSol)
-        dibujarEmoji(canvas, "☀️", rectTemporal)
+        dibujarSprite(canvas, spriteSol, rectTemporal, pinturaFoto)
 
         val tamNube = h * 0.13f
-        val periodoNubes = w + tamNube
+        // Ancho según la proporción de la imagen, para que la nube entre y salga de la pantalla sin saltos.
+        val anchoNube = tamNube * spriteNube.width / spriteNube.height
+        val periodoNubes = w + anchoNube
         for (i in 0 until 3) {
             val base = w * (0.15f + i * 0.33f)
-            val x = modulo(base - d * 0.08f, periodoNubes) - tamNube
+            val x = modulo(base - d * 0.08f, periodoNubes) - anchoNube
             val y = h * (0.08f + (i % 2) * 0.1f)
-            rectTemporal.set(x, y, x + tamNube * 1.4f, y + tamNube)
-            dibujarEmoji(canvas, "☁️", rectTemporal)
+            rectTemporal.set(x, y, x + anchoNube, y + tamNube)
+            dibujarSprite(canvas, spriteNube, rectTemporal)
         }
 
         // Dos capas de colinas con distinta velocidad para dar profundidad.
@@ -221,41 +228,22 @@ class JuegoView @JvmOverloads constructor(
         // Pequeño rebote al correr por el suelo.
         val rebote = if (p.enSuelo && !gameOver) abs(sin(p.tiempoCarrera * 14f)) * p.tamano * 0.06f else 0f
         rectTemporal.set(p.x, p.y - rebote, p.x + p.tamano, p.y + p.tamano - rebote)
-        dibujarSprite(canvas, spriteGato, rectTemporal)
+        dibujarSprite(canvas, spriteGato, rectTemporal, pinturaJugador)
     }
 
     /**
      * Dibuja [sprite] con la misma altura que [destino], conservando su proporción,
      * centrado horizontalmente. Así el dibujo coincide con la caja de colisión.
      */
-    private fun dibujarSprite(canvas: Canvas, sprite: Bitmap, destino: RectF) {
+    private fun dibujarSprite(canvas: Canvas, sprite: Bitmap, destino: RectF, pintura: Paint = pinturaSprite) {
         val ancho = destino.height() * sprite.width / sprite.height
         val left = destino.centerX() - ancho / 2f
         rectSprite.set(left, destino.top, left + ancho, destino.bottom)
-        canvas.drawBitmap(sprite, null, rectSprite, pinturaSprite)
-    }
-
-    /** Dibuja un emoji ajustado y centrado dentro de [destino]. */
-    private fun dibujarEmoji(canvas: Canvas, emoji: String, destino: RectF) {
-        val limites = medidasEmoji.getOrPut(emoji) {
-            pinturaEmoji.textSize = TAM_REFERENCIA
-            pinturaEmoji.getTextBounds(emoji, 0, emoji.length, limitesTexto)
-            Rect(limitesTexto)
-        }
-        if (limites.width() == 0 || limites.height() == 0) return
-        val escala = min(destino.width() / limites.width(), destino.height() / limites.height())
-        pinturaEmoji.textSize = TAM_REFERENCIA * escala
-        val x = destino.centerX() - limites.exactCenterX() * escala
-        val y = destino.centerY() - limites.exactCenterY() * escala
-        canvas.drawText(emoji, x, y, pinturaEmoji)
+        canvas.drawBitmap(sprite, null, rectSprite, pintura)
     }
 
     private fun modulo(valor: Float, periodo: Float): Float {
         val r = valor % periodo
         return if (r < 0f) r + periodo else r
-    }
-
-    private companion object {
-        const val TAM_REFERENCIA = 100f
     }
 }

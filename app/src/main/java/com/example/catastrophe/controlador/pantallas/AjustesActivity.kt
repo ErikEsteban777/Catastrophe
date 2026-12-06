@@ -6,6 +6,7 @@ import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.catastrophe.R
+import com.example.catastrophe.controlador.EfectosSonido
 import com.example.catastrophe.controlador.MusicaFondo
 import com.example.catastrophe.modelo.ajustes.AjustesSonido
 
@@ -13,9 +14,16 @@ class AjustesActivity : AppCompatActivity() {
 
     private lateinit var ajustes: AjustesSonido
 
+    // Al volver de un diálogo o de otra app, Android puede mostrar otra vez las barras: se ocultan de nuevo.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) pantallaCompleta()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.ajustes)
+        pantallaCompleta()
         ajustes = AjustesSonido(this)
 
         // Botón para volver a la pantalla principal
@@ -25,25 +33,34 @@ class AjustesActivity : AppCompatActivity() {
         }
 
         // Cada barra: muestra el valor guardado y, al moverla, guarda el nuevo valor.
-        // Música y Volumen general cambian el volumen de la canción al instante.
+        // Los cambios se oyen al instante; al soltar Efectos o Volumen suena un efecto de prueba.
         conectarBarra(R.id.seekMusica, R.id.txtMusica, ajustes.musica) { valor ->
             ajustes.musica = valor
             MusicaFondo.aplicarVolumen(ajustes.volumenMusica())
         }
-        conectarBarra(R.id.seekEfectos, R.id.txtEfectos, ajustes.efectos) { valor ->
-            ajustes.efectos = valor // Se usará cuando el juego tenga efectos de sonido.
+        conectarBarra(R.id.seekEfectos, R.id.txtEfectos, ajustes.efectos, sonidoPrueba = true) { valor ->
+            ajustes.efectos = valor
+            EfectosSonido.aplicarVolumen(ajustes.volumenEfectos())
         }
-        conectarBarra(R.id.seekVolumen, R.id.txtVolumen, ajustes.volumen) { valor ->
+        conectarBarra(R.id.seekVolumen, R.id.txtVolumen, ajustes.volumen, sonidoPrueba = true) { valor ->
             ajustes.volumen = valor
             MusicaFondo.aplicarVolumen(ajustes.volumenMusica())
+            EfectosSonido.aplicarVolumen(ajustes.volumenEfectos())
         }
     }
 
     /**
      * Pone la barra [idBarra] en [valorInicial], muestra el porcentaje en [idTexto]
-     * y llama a [alCambiar] cada vez que el jugador la mueve.
+     * y llama a [alCambiar] cada vez que el jugador la mueve. Con [sonidoPrueba],
+     * al soltar la barra suena un efecto para oír cómo queda el volumen.
      */
-    private fun conectarBarra(idBarra: Int, idTexto: Int, valorInicial: Int, alCambiar: (Int) -> Unit) {
+    private fun conectarBarra(
+        idBarra: Int,
+        idTexto: Int,
+        valorInicial: Int,
+        sonidoPrueba: Boolean = false,
+        alCambiar: (Int) -> Unit
+    ) {
         val barra = findViewById<SeekBar>(idBarra)
         val texto = findViewById<TextView>(idTexto)
         barra.progress = valorInicial
@@ -56,7 +73,9 @@ class AjustesActivity : AppCompatActivity() {
             }
 
             override fun onStartTrackingTouch(seekBar: SeekBar) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar) {
+                if (sonidoPrueba) EfectosSonido.reproducir(EfectosSonido.Efecto.MONEDA)
+            }
         })
     }
 }

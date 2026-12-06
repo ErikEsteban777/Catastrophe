@@ -20,7 +20,9 @@ data class InfoPersonaje(
     val nombre: String,
     val descripcion: String,
     @DrawableRes val sprite: Int,
-    val tipo: TipoPersonaje
+    val tipo: TipoPersonaje,
+    /** false si el sprite es una foto real: se dibuja suavizado en vez de pixelado. */
+    val pixelArt: Boolean = true
 )
 
 /** Lista de todos los personajes del juego, en el orden en que se muestran. */
@@ -57,6 +59,66 @@ object CatalogoPersonajes {
             "gato_mago", "Gato Mago",
             "Sombrero y capa de mago. Dicen que sus saltos son pura magia.",
             R.drawable.gato_mago, TipoPersonaje.COMPRA
+        ),
+        InfoPersonaje(
+            "mario", "Mario",
+            "Gorra roja y overol azul. Lleva toda la vida saltando, esto es pan comido.",
+            R.drawable.personaje_mario, TipoPersonaje.COMPRA
+        ),
+        InfoPersonaje(
+            "megaman", "Megaman",
+            "El robot azul llega de un salto. Ningún obstáculo resiste su determinación.",
+            R.drawable.personaje_megaman, TipoPersonaje.COMPRA
+        ),
+        InfoPersonaje(
+            "sans", "Sans",
+            "Un esqueleto muy relajado. Esquiva los obstáculos sin quitarse la sonrisa.",
+            R.drawable.personaje_sans, TipoPersonaje.COMPRA
+        ),
+        InfoPersonaje(
+            "sonic", "Sonic",
+            "El erizo más rápido del mundo. Mientras más velocidad, mejor para él.",
+            R.drawable.personaje_sonic, TipoPersonaje.COMPRA
+        ),
+        InfoPersonaje(
+            "gorra_roja", "Piratita de Culiacán",
+            "Asi nomas quedo ira",
+            R.drawable.personaje_gorra_roja, TipoPersonaje.COMPRA, pixelArt = false
+        ),
+        InfoPersonaje(
+            "camaro", "Poncho Escobar",
+            "Bragado",
+            R.drawable.personaje_camaro, TipoPersonaje.COMPRA, pixelArt = false
+        ),
+        InfoPersonaje(
+            "davo", "Davo",
+            "Hincha de Boca a muerte. Salta los obstáculos como si fuera un gol en la Bombonera.",
+            R.drawable.personaje_davo, TipoPersonaje.COMPRA, pixelArt = false
+        ),
+        InfoPersonaje(
+            "goku_gucci", "Goku Gucci",
+            "El saiyajin más fresa. Entrenó toda su vida para saltar sin arrugar la chamarra.",
+            R.drawable.personaje_goku_gucci, TipoPersonaje.COMPRA, pixelArt = false
+        ),
+        InfoPersonaje(
+            "gucci_morty", "Gucci Morty",
+            "Dejó las aventuras con el abuelo por la moda. Ahora salta con playera de marca.",
+            R.drawable.personaje_gucci_morty, TipoPersonaje.COMPRA, pixelArt = false
+        ),
+        InfoPersonaje(
+            "soldier_boy", "Soldier Boy",
+            "El primer superhéroe de la historia. Con su escudo no hay obstáculo que lo pare.",
+            R.drawable.personaje_soldier_boy, TipoPersonaje.COMPRA, pixelArt = false
+        ),
+        InfoPersonaje(
+            "tung_tung", "Tung Tung Tung Sahur",
+            "Tung tung tung tung sahur. Lleva su bate a todos lados, por si acaso.",
+            R.drawable.personaje_tung_tung, TipoPersonaje.COMPRA, pixelArt = false
+        ),
+        InfoPersonaje(
+            "walter_white", "Walter White",
+            "Profesor de química. Él no esquiva los obstáculos: él es el peligro.",
+            R.drawable.personaje_walter_white, TipoPersonaje.COMPRA, pixelArt = false
         ),
         InfoPersonaje(
             ID_LOGRO, "Gato Dorado",

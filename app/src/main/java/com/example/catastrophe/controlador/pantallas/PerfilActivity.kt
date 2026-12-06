@@ -19,9 +19,16 @@ class PerfilActivity : AppCompatActivity() {
     private lateinit var bd: Basedatos
     private lateinit var txtNombreJugador: EditText
 
+    // Al volver de un diálogo o de otra app, Android puede mostrar otra vez las barras: se ocultan de nuevo.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) pantallaCompleta()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.perfil)
+        pantallaCompleta()
         bd = Basedatos(this)
 
         // Botón para volver a la pantalla principal
@@ -85,7 +92,7 @@ class PerfilActivity : AppCompatActivity() {
 
         // Personaje seleccionado: su sprite y su nombre.
         val personaje = CatalogoPersonajes.buscar(e.personaje)
-        findViewById<ImageView>(R.id.imgAvatar).mostrarPixelArt(personaje.sprite)
+        findViewById<ImageView>(R.id.imgAvatar).mostrarPixelArt(personaje.sprite, personaje.pixelArt)
         findViewById<TextView>(R.id.txtNombrePersonaje).text = personaje.nombre
     }
 

@@ -3,6 +3,8 @@ package com.example.catastrophe.controlador
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import com.example.catastrophe.R
+import com.example.catastrophe.controlador.pantallas.JuegoActivity
 
 /**
  * Clase Application: Android la crea una sola vez, antes que cualquier pantalla.
@@ -18,10 +20,17 @@ class CatastropheApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Los efectos de sonido se preparan una sola vez, al abrir la app.
+        EfectosSonido.cargar(this)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {
                 pantallasVisibles++
-                if (pantallasVisibles == 1) MusicaFondo.reproducir(this@CatastropheApp)
+                // Sonido de clic en todos los botones de la pantalla que se muestra.
+                EfectosSonido.ponerEnBotones(activity.window.decorView)
+                // En el juego suena la canción de siempre; en el resto de pantallas, la del menú.
+                // Si ya suena la canción correcta, sigue sin reiniciarse.
+                val cancion = if (activity is JuegoActivity) R.raw.themesong else R.raw.musica_menu
+                MusicaFondo.reproducir(this@CatastropheApp, cancion)
             }
 
             override fun onActivityStopped(activity: Activity) {

@@ -13,6 +13,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.example.catastrophe.R
+import com.example.catastrophe.controlador.EfectosSonido
+import com.example.catastrophe.controlador.EfectosSonido.Efecto
 import com.example.catastrophe.modelo.database.Basedatos
 import com.example.catastrophe.modelo.juego.CatalogoPersonajes
 import com.example.catastrophe.modelo.juego.GestorPuntuacion
@@ -83,10 +85,14 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
 
         // ---------- Menú de pausa ----------
 
-        btnPausa.setOnClickListener { pausarJuego() }
+        btnPausa.setOnClickListener {
+            pausarJuego()
+        }
 
         // Play: cierra el menú y la partida sigue exactamente donde se quedó.
-        findViewById<Button>(R.id.btnReanudar).setOnClickListener { reanudarJuego() }
+        findViewById<Button>(R.id.btnReanudar).setOnClickListener {
+            reanudarJuego()
+        }
 
         // Regresar al menú: termina la partida (sin guardar puntos, igual que salir) y vuelve a Inicio.
         findViewById<Button>(R.id.btnPausaMenu).setOnClickListener { finish() }
@@ -128,7 +134,10 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
         val monedas = juegoView.logica?.puntuacion?.monedasPartida ?: 0
         if (monedas != monedasMostradas) {
             txtMonedasPartida.text = getString(R.string.juego_monedas, monedas)
-            if (monedas > monedasMostradas) animarMoneda()
+            if (monedas > monedasMostradas) {
+                animarMoneda()
+                EfectosSonido.reproducir(Efecto.MONEDA)
+            }
             monedasMostradas = monedas
         }
     }
@@ -143,6 +152,14 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
         txtNuevoRecord.visibility = if (nuevoRecord) View.VISIBLE else View.GONE
         btnPausa.visibility = View.GONE
         panelGameOver.visibility = View.VISIBLE
+
+        // Sonido del choque y, si se batió el récord, una fanfarria justo después.
+        EfectosSonido.reproducir(Efecto.GOLPE)
+        if (nuevoRecord) panelGameOver.postDelayed({ EfectosSonido.reproducir(Efecto.RECORD) }, 600)
+    }
+
+    override fun onSalto() {
+        EfectosSonido.reproducir(Efecto.SALTO)
     }
 
     // ---------- Utilidades ----------
@@ -152,7 +169,8 @@ class JuegoActivity : AppCompatActivity(), LogicaJuego.Listener {
         val bd = Basedatos(this)
         val id = bd.obtenerEstadisticas().personaje
         bd.close()
-        juegoView.usarSpritePersonaje(CatalogoPersonajes.buscar(id).sprite)
+        val personaje = CatalogoPersonajes.buscar(id)
+        juegoView.usarSpritePersonaje(personaje.sprite, personaje.pixelArt)
     }
 
     /** Pequeño "salto" del contador cuando se gana una moneda. */

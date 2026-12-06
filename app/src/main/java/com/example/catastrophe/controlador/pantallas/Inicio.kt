@@ -11,12 +11,20 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.catastrophe.R
+import com.example.catastrophe.controlador.EfectosSonido
 import com.example.catastrophe.modelo.database.Basedatos
 
 class Inicio : AppCompatActivity() {
+    // Al volver de un diálogo o de otra app, Android puede mostrar otra vez las barras: se ocultan de nuevo.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) pantallaCompleta()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.pantallaprincipal)
+        pantallaCompleta()
 
         // Botón de Ajustes (icono de engranaje superior derecho)
         val btnConfiguracion = findViewById<TextView>(R.id.btnConfiguracion)
@@ -89,5 +97,6 @@ class Inicio : AppCompatActivity() {
             }
             .setNegativeButton(R.string.personajes_cancelar, null)
             .show()
+            .also { EfectosSonido.ponerEnBotones(it) }
     }
 }

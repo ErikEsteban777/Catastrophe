@@ -11,8 +11,8 @@ import com.example.catastrophe.modelo.ajustes.AjustesSonido
  * la canción no se reinicie al cambiar de pantalla: todas las Activities usan
  * el mismo reproductor.
  *
- * Por ahora solo hay una canción. Más adelante se puede pedir otra con
- * [reproducir] pasándole otro recurso de res/raw.
+ * Hay una canción para los menús y otra para el juego; [CatastropheApp] elige
+ * cuál pedir según la pantalla que se muestra.
  */
 object MusicaFondo {
 

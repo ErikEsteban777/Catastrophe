@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.catastrophe.R
+import com.example.catastrophe.controlador.EfectosSonido
 import com.example.catastrophe.modelo.database.Basedatos
 import com.example.catastrophe.modelo.database.ResultadoCompra
 import com.example.catastrophe.modelo.juego.CatalogoPersonajes
@@ -40,9 +41,16 @@ class PersonajesActivity : AppCompatActivity() {
     /** Posición (dentro del catálogo) del personaje que se está viendo. */
     private var indice = 0
 
+    // Al volver de un diálogo o de otra app, Android puede mostrar otra vez las barras: se ocultan de nuevo.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) pantallaCompleta()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.personajes)
+        pantallaCompleta()
         bd = Basedatos(this)
 
         imgPersonaje = findViewById(R.id.imgPersonaje)
@@ -93,7 +101,7 @@ class PersonajesActivity : AppCompatActivity() {
         txtNombre.text = p.nombre
         txtDescripcion.text = p.descripcion
 
-        imgPersonaje.mostrarPixelArt(p.sprite)
+        imgPersonaje.mostrarPixelArt(p.sprite, p.pixelArt)
         // El de logro, mientras está bloqueado, se ve como silueta negra para dar curiosidad.
         if (p.tipo == TipoPersonaje.LOGRO && !desbloqueado) {
             imgPersonaje.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN)
@@ -146,6 +154,7 @@ class PersonajesActivity : AppCompatActivity() {
             .setPositiveButton(R.string.personajes_confirmar_si) { _, _ -> comprar(p) }
             .setNegativeButton(R.string.personajes_cancelar, null)
             .show()
+            .also { EfectosSonido.ponerEnBotones(it) }
     }
 
     private fun comprar(p: InfoPersonaje) {
@@ -181,6 +190,7 @@ class PersonajesActivity : AppCompatActivity() {
                 mostrarPersonaje()
             }
             .show()
+            .also { EfectosSonido.ponerEnBotones(it) }
     }
 
     // ---------- Puntitos de abajo (uno por personaje) ----------
