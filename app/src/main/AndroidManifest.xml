@@ -4,7 +4,9 @@
 
     <!-- Toda la app funciona solo en horizontal (sensorLandscape: gira entre
          las dos posiciones horizontales, nunca en vertical). -->
+    <!-- android:name: clase que arranca primero y controla la música de fondo -->
     <application
+        android:name=".controlador.CatastropheApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

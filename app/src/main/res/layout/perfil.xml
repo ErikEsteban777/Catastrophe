@@ -48,7 +48,7 @@
             android:orientation="horizontal"
             android:padding="12dp">
 
-            <!-- Avatar -->
+            <!-- Avatar: personaje seleccionado + nombre del jugador -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
@@ -56,16 +56,68 @@
                 android:gravity="center"
                 android:orientation="vertical"
                 android:background="#75D936"
-                android:padding="12dp">
+                android:padding="8dp">
 
-                <TextView
-                    android:id="@+id/txtAvatar"
+                <!-- Sprite del personaje seleccionado -->
+                <ImageView
+                    android:id="@+id/imgAvatar"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="#B8EF8C"
+                    android:contentDescription="@string/perfil_nombre_hint"
+                    android:padding="6dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/cat"/>
+
+                <!-- Nombre del personaje seleccionado -->
+                <TextView
+                    android:id="@+id/txtNombrePersonaje"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="🐱"
-                    android:textSize="100sp"
-                    android:background="#B8EF8C"/>
+                    android:text="El Gato"
+                    android:textColor="#17264B"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+                <!-- Área para cambiar el nombre del jugador -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/txtNombreJugador"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:background="#FFFFFF"
+                        android:hint="@string/perfil_nombre_hint"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName"
+                        android:maxLength="16"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:singleLine="true"
+                        android:textColor="#17264B"
+                        android:textSize="16sp"/>
+
+                    <Button
+                        android:id="@+id/btnGuardarNombre"
+                        android:layout_width="wrap_content"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="4dp"
+                        android:backgroundTint="#174B91"
+                        android:text="@string/perfil_guardar"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -134,7 +186,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
-                    android:text="🐱  Personajes obtenidos: 1 / 4"
+                    android:text="🐱  Personajes obtenidos: 1 / 6"
                     android:textColor="#17264B"
                     android:textSize="19sp"
                     android:textStyle="bold"/>
@@ -144,16 +196,30 @@
                     android:layout_height="2dp"
                     android:background="#A8C8EE"/>
 
-                <TextView
-                    android:id="@+id/txtMonedas"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
-                    android:text="🪙  Monedas obtenidas: 0"
-                    android:textColor="#17264B"
-                    android:textSize="19sp"
-                    android:textStyle="bold"/>
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@string/moneda_descripcion"
+                        android:src="@drawable/moneda"/>
+
+                    <TextView
+                        android:id="@+id/txtMonedas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Pejecoins: 0"
+                        android:textColor="#17264B"
+                        android:textSize="19sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
 
             </LinearLayout>
 

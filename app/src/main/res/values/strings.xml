@@ -8,17 +8,14 @@
     <string name="juego_record">HI %05d</string>
     <string name="juego_indicacion">👆 Toca la pantalla para saltar</string>
     <string name="juego_game_over">GAME OVER</string>
-    <string name="juego_puntuacion_final">Puntos: %1$d   ·   Récord: %2$d   ·   +%3$d 🪙</string>
+    <string name="juego_puntuacion_final">Puntos: %1$d   ·   Récord: %2$d</string>
+    <string name="juego_monedas_inicial">0</string>
+    <string name="juego_monedas">%d</string>
+    <string name="juego_monedas_final">+%d pejecoins</string>
+    <string name="moneda_descripcion">Pejecoins</string>
     <string name="juego_nuevo_record">⭐ ¡Nuevo récord! ⭐</string>
     <string name="juego_volver_a_jugar">↻ Volver a jugar</string>
     <string name="juego_menu">🏠 Menú</string>
-
-    <!-- Pantalla de perfil -->
-    <string name="perfil_record">🏆  Puntuación más alta: %d</string>
-    <string name="perfil_partidas">🎮  Partidas jugadas: %1$d   (última: %2$d pts)</string>
-    <string name="perfil_tiempo">🕒  Tiempo total jugado: %s</string>
-    <string name="perfil_personajes">🐱  Personajes obtenidos: %1$d / %2$d</string>
-    <string name="perfil_monedas">🪙  Monedas obtenidas: %d</string>
 
     <!-- Menú de pausa -->
     <string name="pausa_boton">⏸</string>
@@ -26,4 +23,38 @@
     <string name="pausa_play">▶ Play</string>
     <string name="pausa_regresar_menu">🏠 Regresar al menú</string>
     <string name="pausa_ajustes">⚙ Ajustes</string>
+
+    <!-- Ajustes -->
+    <string name="ajustes_porcentaje">%d%%</string>
+
+    <!-- Perfil -->
+    <string name="perfil_record">🏆  Puntuación más alta: %d</string>
+    <string name="perfil_partidas">🎮  Partidas jugadas: %1$d   (última: %2$d)</string>
+    <string name="perfil_tiempo">🕒  Tiempo total jugado: %s</string>
+    <string name="perfil_personajes">🐱  Personajes obtenidos: %1$d / %2$d</string>
+    <string name="perfil_monedas">Pejecoins: %d</string>
+    <string name="perfil_nombre_hint">Tu nombre</string>
+    <string name="perfil_guardar">Guardar</string>
+    <string name="perfil_nombre_guardado">Nombre guardado</string>
+    <string name="perfil_nombre_vacio">Escribe un nombre</string>
+
+    <!-- Nombre del jugador (al entrar por primera vez, estilo slither.io) -->
+    <string name="nombre_titulo">¿Cómo te llamas?</string>
+    <string name="nombre_mensaje">Este nombre se guarda en tu perfil. Puedes cambiarlo cuando quieras.</string>
+    <string name="nombre_aceptar">¡A jugar!</string>
+
+    <!-- Selección de personajes -->
+    <string name="personajes_seleccionar">Seleccionar</string>
+    <string name="personajes_seleccionado">✔ Seleccionado</string>
+    <string name="personajes_comprar">Comprar (%d)</string>
+    <string name="personajes_bloqueado_logro">🔒 Logro</string>
+    <string name="personajes_confirmar_titulo">Confirmar compra</string>
+    <string name="personajes_confirmar_mensaje">¿Comprar a %1$s por %2$d pejecoins?\n\nTienes %3$d pejecoins.</string>
+    <string name="personajes_confirmar_si">Comprar</string>
+    <string name="personajes_cancelar">Cancelar</string>
+    <string name="personajes_sin_monedas">Te faltan %d pejecoins. ¡Sigue jugando!</string>
+    <string name="personajes_comprado">¡%s desbloqueado!</string>
+    <string name="personajes_logro_titulo">🏆 ¡Logro desbloqueado!</string>
+    <string name="personajes_logro_mensaje">Conseguiste a todos los personajes. Como premio te regalamos a %s.</string>
+    <string name="personajes_logro_ok">¡Genial!</string>
 </resources>

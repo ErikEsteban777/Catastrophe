@@ -21,6 +21,9 @@ class GestorPuntuacion(context: Context) {
     var monedasGanadas = 0
         private set
 
+    /** Pejecoins que lleva la partida en curso: una por cada 100 puntos. */
+    val monedasPartida: Int get() = puntos / PUNTOS_POR_MONEDA
+
     private var distancia = 0f
     private var tiempoPartida = 0f
 
@@ -59,7 +62,7 @@ class GestorPuntuacion(context: Context) {
 
     /** Guarda la partida en la base de datos. Devuelve true si hay nuevo récord. */
     fun registrarFinDePartida(): Boolean {
-        monedasGanadas = puntos / PUNTOS_POR_MONEDA
+        monedasGanadas = monedasPartida
         bd.registrarPartida(puntos, tiempoPartida.toLong(), monedasGanadas)
         if (puntos <= record) return false
         record = puntos
